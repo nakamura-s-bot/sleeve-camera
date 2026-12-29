@@ -3,16 +3,16 @@
 <title>スリーブ撮影</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
-<meta name="apple-mobile-web-app-title" content="スリーブ撮影"><meta name="theme-color" content="#1b3550">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="スリーブ撮影"><meta name="theme-color" content="#1b3550">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script>
-// ホーム画面から開いたとき（?open が付いている）は、そのままアプリへ進む。
-// 初めて開いたときは追加のしかたを出し、URL に ?open を付けておく（ホーム画面には、この URL が入る）
-var アプリ = 'https://script.google.com/macros/s/AKfycbxazK2COr9c7zbUAaa0ice41ie3kILFyuE72ZwJqIV0EQqZBgSWaiXAh9LgqjxGGDY1QA/exec';
-if (/[?&]open/.test(location.search) || navigator.standalone) location.replace(アプリ); else history.replaceState(null, '', '?open=1');
+// ホーム画面のアイコンから開いたときだけ、アプリへ進む。Safari で開いている間は飛ばない（飛んだ先で「ホーム画面に追加」すると「ス」になるため）
+var 家 = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+if (家) { document.documentElement.className = '家'; location.replace(アプリ); } else if (location.search) history.replaceState(null, '', location.pathname);
 </script>
-<style>body{margin:0;min-height:100vh;background:#e9eef4;color:#1b2b3c;font:16px/1.7 -apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}main{max-width:420px;margin:auto;padding:36px 20px;text-align:center}img{width:104px;height:104px;border-radius:24px;box-shadow:0 4px 14px #0003}h1{font-size:22px;margin:14px 0 22px}ol{text-align:left;background:#fff;border-radius:16px;padding:18px 18px 18px 42px;margin:0 0 20px}li{margin:6px 0}a{display:block;background:#0f5cb8;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px}p{font-size:14px;color:#5a6b7d}</style></head>
+<style>body{margin:0;min-height:100vh;background:#e9eef4;color:#1b2b3c;font:16px/1.7 -apple-system,"Hiragino Sans","Yu Gothic UI",sans-serif}main{max-width:420px;margin:auto;padding:36px 20px;text-align:center}img{width:104px;height:104px;border-radius:24px;box-shadow:0 4px 14px #0003}h1{font-size:22px;margin:14px 0 22px}ol{text-align:left;background:#fff;border-radius:16px;padding:18px 18px 18px 42px;margin:0 0 20px}li{margin:6px 0}a{display:block;background:#0f5cb8;color:#fff;text-decoration:none;font-weight:700;border-radius:14px;padding:14px}p{font-size:14px;color:#5a6b7d}.済{display:none}.家 .済{display:block}.家 .初{display:none}.確{background:#fff7dd;border-radius:14px;padding:12px 14px;color:#6b4c00;text-align:left;margin:0 0 20px}a.小{background:none;color:#5a6b7d;font-weight:400;font-size:14px;text-decoration:underline}</style></head>
 <body><main><img src="apple-touch-icon.png" alt=""><h1>スリーブ撮影</h1>
-<ol><li>Safari の<b>共有ボタン</b>（□に↑）を押す</li><li><b>［ホーム画面に追加］</b>を押す</li><li>右上の<b>［追加］</b>を押す</li></ol>
-<a id="開">アプリを開く</a><p>次からは、ホーム画面のアイコンから開けます。</p></main>
-<script>document.getElementById('開').href = アプリ;</script></body></html>
+<div class="初"><ol><li><b>この画面のまま</b>、Safari の<b>共有ボタン</b>（□に↑）を押す</li><li><b>［ホーム画面に追加］</b>を押す</li><li><b>カメラの絵</b>が出ていることを見て、<b>［追加］</b>を押す</li></ol>
+<p class="確"><b>「ス」と出たとき</b>は、別の画面から追加しています。やめて、この画面に戻ってからやり直してください。</p><a class="小 開">追加しないでアプリを開く</a></div>
+<div class="済"><a class="開">アプリを開く</a></div></main>
+<script>document.querySelectorAll('.開').forEach(function (a) { a.href = アプリ; });</script></body></html>

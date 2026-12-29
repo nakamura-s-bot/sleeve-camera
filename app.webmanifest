@@ -1,6 +1,6 @@
 {
- "name": "スリーブ撮影",
- "short_name": "スリーブ撮影",
+ "name": "SleeveNote",
+ "short_name": "SleeveNote",
  "lang": "ja",
  "start_url": "./go.html",
  "scope": "./",
